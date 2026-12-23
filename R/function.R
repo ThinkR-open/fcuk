@@ -29,7 +29,8 @@ get_all_objets_from_r <- function() {
 #' error_correction_propostion("iri")
 
 error_correction_propostion <- function(asked_objet, method = "jaccard",n=2) {
-  candidats <- get_all_objets_from_r()
+  candidats <- get_all_objets_from_r() %>%
+    setdiff(asked_objet)
   candidats[order(stringdist(tolower(asked_objet), tolower(candidats), method = method))][seq_len(n)]
 }
 
